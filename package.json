@@ -1,0 +1,21 @@
+{
+  "name": "save_vault",
+  "version": "1.0.0",
+  "description": "Password manager for the poor",
+  "main": "index.js",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "desktop:start": "npm run start --workspace=@safe-vault/desktop",
+    "desktop:dev": "npm run dev --workspace=@safe-vault/desktop"
+  },
+  "keywords": [],
+  "author": "Jan Jaap",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.2.0"
+  }
+}

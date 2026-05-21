@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Vault - Wachtwoordmanager</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2e;
+            color: #cdd6f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #252538;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+        h1 { 
+            color: #89b4fa; 
+            margin-top: 0;
+            text-align: center;
+            font-size: 24px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #a6adc8;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #45475a;
+            border-radius: 6px;
+            background-color: #1e1e2e;
+            color: #cdd6f4;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #89b4fa;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #89b4fa;
+            color: #11111b;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #b4befe;
+        }
+        .output-box {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #181825;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+            border: 1px dashed #45475a;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🔒 Safe Vault</h1>
+        
+        <div class="form-group">
+            <label for="master-password">Master Password</label>
+            <input type="password" id="master-password" placeholder="Voer je hoofdwachtwoord in">
+        </div>
+
+        <div class="form-group">
+            <label for="secret-data">Geheim Wachtwoord / Data</label>
+            <input type="text" id="secret-data" placeholder="Bijv. Facebook: Wachtwoord123">
+        </div>
+
+        <button id="encrypt-btn">Kluis Versleutelen</button>
+        <!-- NIEUWE KNOP -->
+        <button id="decrypt-btn" style="background-color: #a6e3a1; margin-top: 10px;">Kluis Ontgrendelen</button>
+        <label style="margin-top: 20px;">Resultaat in de kluis (Encrypted):</label>
+        <div class="output-box" id="output">Nog geen data versleuteld...</div>
+    </div>
+
+    <!-- We linken hier naar het script dat de knoppen bestuurt -->
+    <script src="renderer.js"></script>
+</body>
+</html>
